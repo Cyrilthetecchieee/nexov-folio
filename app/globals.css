@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap");
+@import "tailwindcss";
+
+:root {
+  --font-ui: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-display: "Goudy Bookletter 1911", "Goudy Old Style", Georgia, serif;
+  --font-classic: "Goudy Old Style", "Goudy Bookletter 1911", Georgia, serif;
+  --font-brand-arial: Arial, "Inter Tight", sans-serif;
+  --font-brand-segoe: "Segoe UI", "Inter", sans-serif;
+
+  --nexov-navy: #080840;
+  --nexov-royal: #3A70C8;
+  --nexov-ice: #EDFAFF;
+  --nexov-white: #FFFFFF;
+  --nexov-sky: #85ADE2;
+  --nexov-powder: #D0E6F8;
+  --nexov-alt-bg: #F5FBFE;
+  --nexov-body: #343B5B;
+  --nexov-border: #D0E6F8;
+  --nexov-cyan: #00D9FF;
+  --nexov-electric: #0A52FF;
+  --nexov-violet: #7135FF;
+  --nexov-magenta: #ED36F5;
+  --nexov-gradient: linear-gradient(110deg, #00D9FF 0%, #0A52FF 32%, #7135FF 65%, #ED36F5 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--nexov-white);
+  color: var(--nexov-body);
+  font-family: var(--font-ui);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+.font-classic {
+  font-family: var(--font-classic);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.nexov-gradient-bar {
+  background: var(--nexov-gradient);
+}
+
+.nexov-gradient-text {
+  background: var(--nexov-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Descender-safe & ascender-safe word reveal mask so letters like g, p, y, q, j never clip */
+.nexov-word-mask {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+  padding-top: 0.12em;
+  padding-bottom: 0.28em;
+  margin-top: -0.12em;
+  margin-bottom: -0.28em;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes textSlideUp {
+  0% { transform: translateY(0); opacity: 1; }
+  40% { transform: translateY(-10px); opacity: 0; }
+  50% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.nav-item:hover .nav-item-label {
+  animation: textSlideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes scrollMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
