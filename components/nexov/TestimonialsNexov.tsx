@@ -235,7 +235,7 @@ export default function TestimonialsNexov() {
                       <div className="pl-[42px] sm:pl-[66px] lg:pl-[84px] pr-2 pt-2 pb-[32px] lg:pb-[40px] flex flex-col md:flex-row md:justify-between md:items-center gap-6 lg:gap-12">
                         {/* Quote & Client Attribution */}
                         <div className="max-w-[700px] flex flex-col gap-4">
-                          <p className="nexov-testimonial-sans font-normal text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.75] text-[#080840]/80 m-0">
+                          <p className="nexov-testimonial-quote nexov-testimonial-sans font-normal text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.75] text-[#080840]/80 m-0">
                             {item.quote}
                           </p>
 

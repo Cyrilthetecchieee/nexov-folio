@@ -178,7 +178,7 @@ export default function FaqNexov() {
             </div>
 
             <div className="pt-6 border-t border-[#D0E6F8] flex flex-wrap items-center justify-between gap-4">
-              <p className="nexov-faq-sans text-[15px] sm:text-[16px] text-[#343B5B] m-0">
+              <p className="nexov-faq-contact-copy nexov-faq-sans text-[15px] sm:text-[16px] text-[#343B5B] m-0">
                 Have another question for our Erode studio?
               </p>
 

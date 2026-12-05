@@ -410,7 +410,7 @@ export default function ServicesNexov() {
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
+      const mobile = window.innerWidth <= 767;
       setIsMobile(mobile);
       if (mobile) {
         setScale(1);
@@ -521,7 +521,7 @@ export default function ServicesNexov() {
         style={{
           width: "100%",
           backgroundColor: "#EDFAFF",
-          padding: "64px 20px",
+          padding: "64px 16px",
           boxSizing: "border-box",
           borderBottom: "1px solid #D0E6F8",
         }}
@@ -584,7 +584,7 @@ export default function ServicesNexov() {
                 <p
                   style={{
                     fontFamily: "var(--font-ui)",
-                    fontSize: "15px",
+                    fontSize: "16px",
                     lineHeight: "150%",
                     margin: 0,
                     color: "#EDFAFF",
@@ -624,17 +624,25 @@ export default function ServicesNexov() {
   }
 
   return (
-    <section id="services" ref={targetRef} style={styles.scrollTrack}>
-      <div style={styles.stickyWindow}>
-        <div style={{ ...styles.container, transform: `scale(${scale})` }}>
+    <section
+      id="services"
+      ref={targetRef}
+      style={styles.scrollTrack}
+      className="nexov-services-track"
+    >
+      <div style={styles.stickyWindow} className="nexov-services-sticky">
+        <div
+          style={{ ...styles.container, transform: `scale(${scale})` }}
+          className="nexov-services-container"
+        >
           {/* Header Section */}
-          <div style={styles.headerFrame}>
+          <div style={styles.headerFrame} className="nexov-services-header">
             <div style={styles.pillRow}>
               <span style={styles.pillText}>WHAT WE DO</span>
             </div>
-            <div style={styles.titleGroup}>
+            <div style={styles.titleGroup} className="nexov-services-title-group">
               <motion.h2
-                className="font-editorial"
+                className="font-editorial nexov-services-title"
                 style={styles.mainTitle}
                 initial="hidden"
                 whileInView="visible"
@@ -670,6 +678,7 @@ export default function ServicesNexov() {
                   ))}
               </motion.h2>
               <motion.p
+                className="nexov-services-subtitle"
                 style={styles.subTitle}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -683,7 +692,10 @@ export default function ServicesNexov() {
           </div>
 
           {/* Sticky Stacking Cards */}
-          <div style={styles.cardsContainer}>
+          <div
+            style={styles.cardsContainer}
+            className="nexov-services-cards"
+          >
             {cards.map((card, idx) => (
               <motion.div
                 key={idx}
@@ -693,15 +705,23 @@ export default function ServicesNexov() {
                   y: cardYs[idx],
                   zIndex: idx + 1,
                 }}
+                className="nexov-services-card"
               >
-                <div style={styles.cardLeftCol}>
-                  <div style={styles.cardIcon}>{card.icon}</div>
+                <div style={styles.cardLeftCol} className="nexov-services-card-copy">
+                  <div style={styles.cardIcon} className="nexov-services-card-icon">
+                    {card.icon}
+                  </div>
                   <div style={styles.cardContent}>
                     <div style={styles.cardTextGroup}>
-                      <h3 className="font-editorial" style={styles.cardTitle}>
+                      <h3
+                        className="font-editorial nexov-services-card-title"
+                        style={styles.cardTitle}
+                      >
                         {card.title}
                       </h3>
-                      <p style={styles.cardDesc}>{card.desc}</p>
+                      <p className="nexov-services-card-description" style={styles.cardDesc}>
+                        {card.desc}
+                      </p>
                     </div>
                     <div style={styles.badgesRow}>
                       {card.badges.map((badge) => (
@@ -715,7 +735,10 @@ export default function ServicesNexov() {
                     </div>
                   </div>
                 </div>
-                <div style={{ ...styles.cardImage, overflow: "hidden" }}>
+                <div
+                  style={{ ...styles.cardImage, overflow: "hidden" }}
+                  className="nexov-services-card-visual"
+                >
                   {card.rightSide}
                 </div>
               </motion.div>

@@ -11,11 +11,14 @@ const highlightIcons = [Compass, Cpu, Layers, TrendingUp];
 export default function WhyNexov() {
   const [scale, setScale] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
+      const width = window.innerWidth;
+      const mobile = width <= 1279;
       setIsMobile(mobile);
+      setIsTablet(width > 767 && width <= 1279);
       if (mobile) {
         setScale(1);
       } else {
@@ -38,7 +41,7 @@ export default function WhyNexov() {
         style={{
           width: "100%",
           backgroundColor: "#EDFAFF",
-          padding: "60px 20px",
+          padding: isTablet ? "72px 32px" : "60px 16px",
           boxSizing: "border-box",
           borderBottom: "1px solid #D0E6F8",
         }}
@@ -81,8 +84,8 @@ export default function WhyNexov() {
             style={{
               ...styles.mainTitle,
               width: "100%",
-              fontSize: "38px",
-              lineHeight: "46px",
+              fontSize: isTablet ? "52px" : "clamp(32px, 8vw, 38px)",
+              lineHeight: 1.16,
             }}
           >
             More Than Development. A Better Digital Partner.
@@ -106,7 +109,13 @@ export default function WhyNexov() {
             <span style={styles.pillText}>OUR APPROACH</span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: isTablet ? "repeat(2, minmax(0, 1fr))" : "1fr",
+              gap: "14px",
+            }}
+          >
             {WHY_NEXOV_HIGHLIGHTS.map((item, index) => {
               const Icon = highlightIcons[index];
               return (
@@ -137,8 +146,8 @@ export default function WhyNexov() {
                     </p>
                     <p
                       style={{
-                        fontSize: "14px",
-                        lineHeight: "20px",
+                        fontSize: "16px",
+                        lineHeight: "24px",
                         color: "#343B5B",
                         margin: 0,
                       }}

@@ -97,7 +97,7 @@ export default function TechMarqueeNexov() {
           <h2 className="nexov-tech-serif font-normal text-[38px] sm:text-[52px] lg:text-[64px] leading-[1.16] tracking-[-0.04em] text-[#080840] m-0 mb-4">
             Powered by Modern Technology
           </h2>
-          <p className="max-w-[540px] mx-auto text-[15px] sm:text-[17px] text-[#343B5B] font-normal leading-[1.65] px-4 m-0">
+          <p className="nexov-tech-quote max-w-[540px] mx-auto text-[15px] sm:text-[17px] text-[#343B5B] font-normal leading-[1.65] px-4 m-0">
             &ldquo;Registered in 2023 in Erode, India, we engineer fast, reliable
             web platforms, cross-platform mobile apps, and scalable APIs – using
             proven modern frameworks built to evolve alongside your business.&rdquo;

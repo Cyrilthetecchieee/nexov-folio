@@ -28,7 +28,7 @@ export default function FooterNexov() {
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
+      const mobile = window.innerWidth <= 1279;
       setIsMobile(mobile);
 
       if (!mobile) {

@@ -438,6 +438,12 @@ const CSS = `
   align-items: center;
   gap: clamp(16px, 2.2cqw, 28px);
 }
+.hah-menu-panel {
+  display: contents;
+}
+.hah-menu-toggle {
+  display: none;
+}
 .hah-bar {
   position: absolute;
   left: 0;
@@ -540,6 +546,67 @@ const CSS = `
 @container (max-width: 440px) {
   .hah-head {
     font-size: 17px;
+  }
+}
+@media (max-width: 1279px) {
+  .hah-nav {
+    justify-content: space-between;
+    padding-left: max(var(--hah-g), env(safe-area-inset-left));
+    padding-right: max(var(--hah-g), env(safe-area-inset-right));
+  }
+  .hah-menu-toggle {
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(8, 8, 64, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #080840;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .hah-menu-panel {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    top: var(--hah-nav);
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 16px max(16px, env(safe-area-inset-bottom));
+    background: #FFFFFF;
+    border-bottom: 1px solid #D0E6F8;
+    box-shadow: 0 12px 24px rgba(8, 8, 64, 0.12);
+  }
+  .hah-nav[data-menu-open="true"] .hah-menu-panel {
+    display: flex;
+  }
+  .hah-nav .hah-links {
+    display: flex;
+    position: static;
+    width: 100%;
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .hah-nav a.hah-nav-link {
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: 16px;
+    opacity: 1;
+    border-bottom: 1px solid rgba(208, 230, 248, 0.7);
+  }
+  .hah-nav a.hah-cta-pill {
+    min-height: 44px;
+    justify-content: center;
+    margin-top: 4px;
   }
 }
 .hah-sr {
@@ -732,6 +799,24 @@ export function HaloArchHero({
   const navRef = React.useRef<HTMLDivElement | null>(null);
   const barRef = React.useRef<HTMLDivElement | null>(null);
   const startRef = React.useRef(-1);
+  const [menuOpen, setMenuOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
 
   const mark = name.split("");
   const suffix = nameSuffix.split("");
@@ -1236,38 +1321,73 @@ export function HaloArchHero({
           <small>{loadingLabel}</small>
         </div>
 
-        <nav ref={navRef} className="hah-nav" aria-label="Primary">
+        <nav
+          ref={navRef}
+          className="hah-nav"
+          aria-label="Primary"
+          data-menu-open={menuOpen}
+        >
           {brandBadge && (
             <div ref={badgeRef} className="hah-brand-badge">
               {brandBadge}
             </div>
           )}
 
-          <div className="hah-links">
-            {links.map((l) => (
+          <div className="hah-menu-panel" id={`${id}-menu`}>
+            <div className="hah-links">
+              {links.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  className="hah-nav-link"
+                  data-n=""
+                  style={{ visibility: "hidden" }}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+
+            {cta && (
               <a
-                key={l.label}
-                href={l.href}
-                className="hah-nav-link"
+                href={cta.href}
+                className="hah-cta-pill"
                 data-n=""
                 style={{ visibility: "hidden" }}
+                onClick={() => setMenuOpen(false)}
               >
-                {l.label}
+                <span>{cta.label}</span>
+                <ArrowUpRight size={14} />
               </a>
-            ))}
+            )}
           </div>
 
-          {cta && (
-            <a
-              href={cta.href}
-              className="hah-cta-pill"
-              data-n=""
-              style={{ visibility: "hidden" }}
+          <button
+            type="button"
+            className="hah-menu-toggle"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls={`${id}-menu`}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
             >
-              <span>{cta.label}</span>
-              <ArrowUpRight size={14} />
-            </a>
-          )}
+              {menuOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
         </nav>
 
         <div ref={barRef} className="hah-bar">

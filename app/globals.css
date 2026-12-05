@@ -101,3 +101,291 @@ body {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+@media (max-width: 1279px) {
+  .nexov-faq-root,
+  #testimonials {
+    padding-left: clamp(24px, 3vw, 32px);
+    padding-right: clamp(24px, 3vw, 32px);
+  }
+
+  #contact {
+    padding-left: clamp(24px, 3vw, 32px);
+    padding-right: clamp(24px, 3vw, 32px);
+  }
+
+  #contact input,
+  #contact select,
+  #contact textarea {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  #contact button[type="button"] {
+    min-height: 44px;
+  }
+
+  #testimonials h2,
+  #faq h2,
+  #contact h2 {
+    font-size: clamp(38px, 5.5vw, 64px);
+    line-height: 1.2;
+  }
+
+  .nexov-pricing-title {
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.2;
+  }
+
+  .nexov-tech-blaze h2 {
+    font-size: clamp(38px, 5vw, 64px);
+  }
+
+  .nexov-pricing-card:focus-within,
+  .nexov-pricing-card:active {
+    background: #080840;
+    border-color: #080840;
+  }
+
+  .nexov-pricing-card:focus-within .nexov-plan-name,
+  .nexov-pricing-card:focus-within .nexov-price-amount,
+  .nexov-pricing-card:focus-within .nexov-plan-description,
+  .nexov-pricing-card:focus-within .nexov-included-title,
+  .nexov-pricing-card:focus-within .nexov-feature-text,
+  .nexov-pricing-card:active .nexov-plan-name,
+  .nexov-pricing-card:active .nexov-price-amount,
+  .nexov-pricing-card:active .nexov-plan-description,
+  .nexov-pricing-card:active .nexov-included-title,
+  .nexov-pricing-card:active .nexov-feature-text {
+    color: #FFFFFF;
+  }
+
+  .nexov-pricing-card:focus-within .nexov-price-period,
+  .nexov-pricing-card:active .nexov-price-period {
+    color: #85ADE2;
+  }
+
+  .nexov-pricing-card:focus-within .nexov-feature-dot,
+  .nexov-pricing-card:active .nexov-feature-dot {
+    background: #00D9FF;
+  }
+
+  .nexov-pricing-card:focus-within .nexov-card-right,
+  .nexov-pricing-card:active .nexov-card-right {
+    background: rgba(58, 112, 200, 0.16);
+    border-color: rgba(208, 230, 248, 0.22);
+  }
+}
+
+@media (max-width: 767px) {
+  .nexov-faq-root,
+  #testimonials,
+  #contact {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #faq a {
+    min-height: 44px;
+  }
+
+  #testimonials .nexov-testimonial-quote,
+  #faq .nexov-faq-contact-copy,
+  .nexov-tech-blaze .nexov-tech-quote {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  #services .nexov-services-sticky {
+    height: 100vh !important;
+    align-items: flex-start !important;
+  }
+
+  #services .nexov-services-container {
+    width: 100% !important;
+    height: 100vh !important;
+    transform: none !important;
+  }
+
+  #services .nexov-services-header {
+    top: 24px !important;
+    left: 24px !important;
+    width: calc(100% - 48px) !important;
+    transform: none !important;
+    gap: 10px !important;
+  }
+
+  #services .nexov-services-title-group {
+    width: 100% !important;
+  }
+
+  #services .nexov-services-title {
+    width: 100% !important;
+    font-size: clamp(36px, 4.5vw, 56px) !important;
+    line-height: 1.15 !important;
+  }
+
+  #services .nexov-services-subtitle {
+    width: 100% !important;
+    max-width: 660px !important;
+  }
+
+  #services .nexov-services-cards {
+    top: 260px !important;
+    left: 24px !important;
+    width: calc(100% - 48px) !important;
+    height: min(474px, max(300px, calc(100vh - 300px))) !important;
+  }
+
+  #services .nexov-services-card {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  #services .nexov-services-card-copy {
+    left: 24px !important;
+    top: 24px !important;
+    bottom: 24px !important;
+    width: 55% !important;
+  }
+
+  #services .nexov-services-card-icon {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  #services .nexov-services-card-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  #services .nexov-services-card-title {
+    font-size: clamp(25px, 3vw, 36px) !important;
+    line-height: 1.2 !important;
+  }
+
+  #services .nexov-services-card-description {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  #services .nexov-services-card-visual {
+    top: 12px !important;
+    right: 12px !important;
+    width: 39% !important;
+    height: calc(100% - 24px) !important;
+  }
+
+  .nexov-process-sticky {
+    height: 100vh !important;
+    align-items: flex-start !important;
+  }
+
+  .nexov-process-container {
+    width: 100% !important;
+    height: 100vh !important;
+    transform: none !important;
+  }
+
+  .nexov-process-top-area {
+    width: 100% !important;
+    height: 78vh !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .nexov-process-header {
+    top: 24px !important;
+    left: 24px !important;
+    width: calc(100% - 48px) !important;
+    transform: none !important;
+    gap: 8px !important;
+  }
+
+  .nexov-process-title-group {
+    width: 100% !important;
+  }
+
+  .nexov-process-header h2 {
+    font-size: clamp(36px, 4.5vw, 56px) !important;
+    line-height: 1.15 !important;
+  }
+
+  .nexov-process-subtitle {
+    width: 100% !important;
+    max-width: 660px !important;
+  }
+
+  .nexov-process-navigation {
+    top: 250px !important;
+    left: 24px !important;
+    width: calc(100% - 48px) !important;
+    height: auto !important;
+    justify-content: center !important;
+  }
+
+  .nexov-process-nav-track {
+    display: none !important;
+  }
+
+  .nexov-process-nav-list {
+    width: 100% !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 4px 12px !important;
+  }
+
+  .nexov-process-nav-item {
+    min-height: 44px;
+    padding: 8px;
+    white-space: normal !important;
+    font-size: 16px !important;
+  }
+
+  .nexov-process-preview {
+    top: 350px !important;
+    left: 24px !important;
+    width: min(46vw, 466px) !important;
+    height: 360px !important;
+  }
+
+  .nexov-process-description {
+    top: 460px !important;
+    left: calc(50% + 24px) !important;
+    width: calc(50% - 48px) !important;
+  }
+
+  .nexov-process-description h3 {
+    font-size: clamp(30px, 4vw, 42px) !important;
+    line-height: 1.2 !important;
+  }
+
+  .nexov-process-description p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+
+  .nexov-process-marquee {
+    top: calc(100vh - 88px) !important;
+    width: 100% !important;
+    height: 72px !important;
+    transform: translateX(-50%) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -37,11 +37,14 @@ export default function WorkNexov() {
   const [scrollLeft, setScrollLeft] = useState(0);
 
   const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
+      const width = window.innerWidth;
+      const mobile = width <= 1279;
       setIsMobile(mobile);
+      setIsTablet(width > 767 && width <= 1279);
       if (mobile) {
         setScale(1);
       } else {
@@ -124,7 +127,7 @@ export default function WorkNexov() {
         style={{
           width: "100%",
           backgroundColor: "#FFFFFF",
-          padding: "64px 20px",
+          padding: isTablet ? "80px 32px" : "64px 16px",
           boxSizing: "border-box",
           borderBottom: "1px solid #D0E6F8",
         }}
@@ -146,8 +149,8 @@ export default function WorkNexov() {
             style={{
               ...styles.mainTitle,
               width: "100%",
-              fontSize: "38px",
-              lineHeight: "46px",
+              fontSize: isTablet ? "52px" : "clamp(32px, 8vw, 38px)",
+              lineHeight: 1.16,
             }}
           >
             Ideas We&apos;ve Brought to Life.
@@ -167,6 +170,7 @@ export default function WorkNexov() {
               padding: "10px 14px",
               height: "auto",
               cursor: isDragging ? "grabbing" : "grab",
+              touchAction: "pan-x",
             }}
             className="hide-scrollbar"
             onMouseDown={handleMouseDown}
@@ -186,8 +190,9 @@ export default function WorkNexov() {
                     border: "none",
                     backgroundColor: isActive ? "#080840" : "#FFFFFF",
                     color: isActive ? "#FFFFFF" : "#080840",
-                    fontSize: "15px",
-                    padding: "8px 16px",
+                    fontSize: "16px",
+                    padding: "10px 16px",
+                    flexShrink: 0,
                   }}
                 >
                   {pill.name}
@@ -255,7 +260,7 @@ export default function WorkNexov() {
               <p
                 style={{
                   ...styles.cardDescription,
-                  fontSize: "15px",
+                  fontSize: "16px",
                   lineHeight: "24px",
                   marginBottom: "16px",
                 }}
@@ -311,7 +316,7 @@ export default function WorkNexov() {
               style={{
                 width: "100%",
                 height: "100%",
-                objectFit: "cover",
+                objectFit: "contain",
                 display: "block",
                 borderRadius: "24px",
               }}

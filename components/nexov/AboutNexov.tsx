@@ -11,7 +11,7 @@ export default function AboutNexov() {
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
+      const mobile = window.innerWidth <= 1279;
       setIsMobile(mobile);
       if (mobile) {
         setScale(1);
@@ -37,7 +37,7 @@ export default function AboutNexov() {
           ? {
               ...styles.fullWidthWrapper,
               height: "auto",
-              minHeight: "100vh",
+              minHeight: "100dvh",
               paddingBottom: "0",
             }
           : {

@@ -409,7 +409,7 @@ export default function ProcessNexov() {
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 768;
+      const mobile = window.innerWidth <= 767;
       setIsMobile(mobile);
       if (mobile) {
         setScale(1);
@@ -478,7 +478,7 @@ export default function ProcessNexov() {
         style={{
           width: "100%",
           backgroundColor: "#080840",
-          padding: "64px 20px",
+          padding: "64px 16px",
           boxSizing: "border-box",
           overflow: "hidden",
         }}
@@ -542,7 +542,7 @@ export default function ProcessNexov() {
                 >
                   {step.title}
                 </h3>
-                <p style={{ ...styles.rightDesc, fontSize: "15px" }}>{step.desc}</p>
+                <p style={{ ...styles.rightDesc, fontSize: "16px" }}>{step.desc}</p>
               </div>
               <div
                 style={{
@@ -570,18 +570,24 @@ export default function ProcessNexov() {
   }
 
   return (
-    <section ref={targetRef} style={styles.fullWidthWrapper}>
+    <section
+      ref={targetRef}
+      style={styles.fullWidthWrapper}
+      className="nexov-process-track"
+    >
       <div
         style={{
           ...styles.stickyWindow,
           height: `${1077 * scale}px`,
         }}
+        className="nexov-process-sticky"
       >
         <div
           style={{
             ...styles.container,
             transform: `scale(${scale})`,
           }}
+          className="nexov-process-container"
         >
           {/* Top Rounded Royal/Navy Area */}
           <div
@@ -591,15 +597,16 @@ export default function ProcessNexov() {
               left: "50%",
               transform: "translateX(-50%)",
             }}
+            className="nexov-process-top-area"
           />
 
           {/* Header */}
-          <div style={styles.headerFrame}>
+          <div style={styles.headerFrame} className="nexov-process-header">
             <div style={styles.pillRow}>
               <span style={styles.pillText}>WORKING PROCESS</span>
             </div>
 
-            <div style={styles.titleGroup}>
+            <div style={styles.titleGroup} className="nexov-process-title-group">
               <motion.h2
                 className="font-editorial"
                 style={styles.mainTitle}
@@ -636,7 +643,7 @@ export default function ProcessNexov() {
                     </React.Fragment>
                   ))}
               </motion.h2>
-              <p style={styles.subTitle}>
+              <p style={styles.subTitle} className="nexov-process-subtitle">
                 Powered by Modern Technology — structured discovery, design,
                 engineering, and ongoing support.
               </p>
@@ -644,8 +651,11 @@ export default function ProcessNexov() {
           </div>
 
           {/* Left Navigation */}
-          <div style={styles.leftNavContainer}>
-            <div style={styles.navTrack}>
+          <div
+            style={styles.leftNavContainer}
+            className="nexov-process-navigation"
+          >
+            <div style={styles.navTrack} className="nexov-process-nav-track">
               <div
                 style={{
                   ...styles.navIndicator,
@@ -654,13 +664,21 @@ export default function ProcessNexov() {
               />
             </div>
 
-            <div style={styles.navTextList}>
+            <div style={styles.navTextList} className="nexov-process-nav-list">
               {steps.map((step, index) => {
                 const isActive = index === activeStepIndex;
                 return (
                   <div
                     key={step.name}
                     onClick={() => setActiveStepIndex(index)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        setActiveStepIndex(index);
+                      }
+                    }}
                     style={{
                       ...styles.navItem,
                       color: isActive ? "#FFFFFF" : "#85ADE2",
@@ -668,6 +686,7 @@ export default function ProcessNexov() {
                       cursor: "pointer",
                       transition: "color 0.3s ease",
                     }}
+                    className="nexov-process-nav-item"
                   >
                     {step.name}
                   </div>
@@ -677,7 +696,7 @@ export default function ProcessNexov() {
           </div>
 
           {/* Center Preview Card */}
-          <div style={styles.centerImageBox}>
+          <div style={styles.centerImageBox} className="nexov-process-preview">
             <div
               style={{
                 width: "100%",
@@ -692,7 +711,7 @@ export default function ProcessNexov() {
           </div>
 
           {/* Right Step Description */}
-          <div style={styles.rightTextBox}>
+          <div style={styles.rightTextBox} className="nexov-process-description">
             <motion.h3
               key={`title-${activeStepIndex}`}
               className="font-editorial"
@@ -722,6 +741,7 @@ export default function ProcessNexov() {
               left: "50%",
               transform: "translateX(-50%)",
             }}
+            className="nexov-process-marquee"
           >
             <div style={styles.metricsMarqueeScroller}>
               <div style={styles.metricsTrack}>{renderTechMarquee()}</div>
